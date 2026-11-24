@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--yellow)">Application received</span>
+    <h1>You’re on your way. We’ve got it from here.</h1>
+    <p class="lede">Thanks for applying with <%= site.name %>. A funding specialist is reviewing your application now and will reach out shortly — usually within a few hours on business days.</p>
+    <p id="ref" style="color:#fff;font-weight:700"></p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+<section class="s">
+  <div class="wrap">
+    <div class="s-head"><h2>What happens next</h2></div>
+    <ol class="steps">
+      <li><h3>We review</h3><p>Your specialist reviews your application and bank statements.</p></li>
+      <li><h3>We call you</h3><p>We walk you through every offer you qualify for, with all costs spelled out.</p></li>
+      <li><h3>You get funded</h3><p>Sign electronically and receive funds in as little as 24 hours.</p></li>
+    </ol>
+    <div class="box" style="margin-top:34px"><h3>Speed it up</h3><p>Didn’t attach bank statements? Email your last 3–4 months to <a href="mailto:<%= site.email %>"><%= site.email %></a> or call <a href="<%= site.phoneHref %>" data-track="phone" data-track-label="Thank-you phone"><%= site.phone %></a>.</p></div>
+  </div>
+</section>
+<script>try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^BF-[A-Z0-9]{1,8}$/.test(r))document.getElementById('ref').textContent='Your reference number: '+r;}catch(e){}</script>
+<%- include('partials/footer') %>

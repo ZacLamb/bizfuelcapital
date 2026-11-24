@@ -1,0 +1,89 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <div>
+      <%- include('partials/crumbs') %>
+      <span class="eyebrow" style="color:var(--yellow)"><%= s.name %></span>
+      <h1><%= s.headline %></h1>
+      <p class="lede"><%= s.short %></p>
+      <div class="actions">
+        <a class="btn btn-red btn-lg" href="/apply?service=<%= s.slug %>" data-track="apply" data-track-label="<%= s.name %> hero Apply">Apply for <%= s.name %></a>
+        <a class="btn btn-ghost btn-lg" href="<%= site.phoneHref %>" data-track="phone" data-track-label="<%= s.name %> hero phone">Call <%= site.phone %></a>
+      </div>
+    </div>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+
+<section class="s">
+  <div class="wrap svc-grid">
+    <article class="prose">
+      <h2>What is <%= /^[AEIOU]/i.test(s.name) ? 'an' : 'a' %> <%= s.name.toLowerCase() %>?</h2>
+      <% s.intro.forEach(function (p) { %><p><%= p %></p><% }) %>
+
+      <h2><%= s.name %> at a glance</h2>
+      <dl class="glance">
+        <% s.features.forEach(function (f) { %><div><dt><%= f[0] %></dt><dd><%= f[1] %></dd></div><% }) %>
+        <div><dt>How to apply</dt><dd><a href="/apply?service=<%= s.slug %>">5-minute online application</a></dd></div>
+      </dl>
+
+      <div class="two">
+        <div class="box"><h3>Best for</h3><ul class="ticks cyan"><% s.bestFor.forEach(function (b) { %><li><%= b %></li><% }) %></ul></div>
+        <div class="box"><h3>What you’ll need</h3><ul class="ticks"><% s.requirements.forEach(function (b) { %><li><%= b %></li><% }) %></ul></div>
+      </div>
+
+      <h2>How it works</h2>
+      <ol class="steps" style="grid-template-columns:1fr;gap:12px">
+        <li style="padding:22px 24px"><h3 style="font-size:1.25rem">Apply online</h3><p style="margin:0">Fill out our <a href="/apply?service=<%= s.slug %>">secure application</a> and attach recent bank statements.</p></li>
+        <li style="padding:22px 24px"><h3 style="font-size:1.25rem">Review your offers</h3><p style="margin:0">A funding specialist explains every <%= s.name.toLowerCase() %> offer you qualify for — and any better-fit alternatives.</p></li>
+        <li style="padding:22px 24px"><h3 style="font-size:1.25rem">Sign &amp; get funded</h3><p style="margin:0">Sign electronically and receive funds directly in your business account. <a href="/how-it-works">See the full process</a>.</p></li>
+      </ol>
+
+      <h2><%= s.name %> FAQs</h2>
+      <%- include('partials/faq-list', { items: s.faqs }) %>
+      <p style="margin-top:18px">More questions? Read our <a href="/faqs">full FAQ</a> or <a href="/contact">contact a funding specialist</a>.</p>
+
+      <h2>Industries that use <%= s.name.toLowerCase() %></h2>
+      <ul class="chips">
+        <% industries.filter(function (i) { return i.services.indexOf(s.slug) !== -1; }).forEach(function (i) { %><li><a href="<%= pseoOn ? '/industries/' + i.slug + '/' + s.slug : '/solutions#' + i.slug %>"><%= i.name %></a></li><% }) %>
+      </ul>
+
+      <% if (pseoStates.length) { %>
+      <h2><%= s.name %> by state</h2>
+      <ul class="states-grid"><% pseoStates.forEach(function (st) { %><li><a href="/services/<%= s.slug %>/<%= st.slug %>"><%= s.name %> in <%= st.name %></a></li><% }) %></ul>
+      <% } %>
+    </article>
+
+    <aside class="sticky" aria-label="Apply">
+      <div class="side-card">
+        <h3>Get <%= s.name.toLowerCase() %> offers today</h3>
+        <ul class="checks" style="flex-direction:column;gap:8px;margin:14px 0 18px"><li>Approval in hours</li><li>Funding in as little as 24 hrs</li><li>Free, no obligation</li></ul>
+        <a class="btn btn-red btn-block" href="/apply?service=<%= s.slug %>" data-track="apply" data-track-label="<%= s.name %> sidebar Apply">Apply Now</a>
+        <a class="tel" href="<%= site.phoneHref %>" data-track="phone" data-track-label="<%= s.name %> sidebar phone">or call <%= site.phone %></a>
+      </div>
+      <nav class="side-links" aria-label="Other services">
+        <h4>All funding options</h4>
+        <ul><% services.forEach(function (o) { %><li><a href="/services/<%= o.slug %>"<%- o.slug === s.slug ? ' aria-current="page"' : '' %>><%= o.name %></a></li><% }) %></ul>
+      </nav>
+    </aside>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="s-head"><span class="eyebrow">Related options</span><h2>Also consider</h2></div>
+    <div class="cards">
+      <% related.forEach(function (r) { %>
+      <a class="card <%= r.accent %>" href="/services/<%= r.slug %>">
+        <span class="ic"><%- include('partials/icon', { name: r.icon }) %></span>
+        <h3><%= r.name %></h3><p><%= r.short %></p><span class="more">Learn more →</span>
+      </a>
+      <% }) %>
+    </div>
+    <div class="s-head" style="margin-top:60px"><h2 style="font-size:2rem">Compare all five</h2></div>
+    <%- include('partials/compare', { current: s.slug }) %>
+  </div>
+</section>
+<%- include('partials/cta', { ctaTitle: 'Ready for ' + s.name.toLowerCase() + '?', ctaQuery: '?service=' + s.slug }) %>
+<%- include('partials/footer') %>

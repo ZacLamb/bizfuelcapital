@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><%- include('_style') %><title>SEO pages · Admin</title></head><body>
+<%- include('_nav') %>
+<main>
+  <h1>Programmatic SEO pages</h1>
+  <div class="card">
+    <p>Status: <span class="pill <%= pseoOn ? 'on' : 'off' %>"><%= pseoOn ? 'LIVE — indexed and in sitemap' : 'OFF — public visitors get a 404; you can preview as admin (noindex)' %></span></p>
+    <p class="mute"><%= paths.length %> pages: <%= states.length %> state pages, <%= states.length * 5 %> service × state pages, <%= industries.length %> industry pages and <%= industries.reduce(function (n, i) { return n + i.services.length; }, 0) %> industry × service pages (+2 index pages). Content comes from <code>data/states.js</code>, <code>data/industries.js</code> and <code>data/services.js</code>. To go live: set <code>PSEO_ENABLED=true</code> in Railway, then resubmit <code>/sitemap.xml</code> in Google Search Console.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Index pages</h2><a href="/business-funding" target="_blank">/business-funding</a><br><a href="/industries" target="_blank">/industries</a></div>
+    <div class="card"><h2>Sample pages</h2>
+      <a href="/business-funding/new-jersey" target="_blank">State: New Jersey</a><br>
+      <a href="/services/merchant-cash-advance/new-york" target="_blank">MCA in New York</a><br>
+      <a href="/industries/restaurants" target="_blank">Industry: Restaurants</a><br>
+      <a href="/industries/trucking/merchant-cash-advance" target="_blank">MCA for Trucking</a></div>
+  </div>
+  <div class="card"><h2>All pages</h2><div style="columns:3 260px;font-size:.88rem"><% paths.forEach(function (p) { %><div><a href="<%= p %>" target="_blank"><%= p %></a></div><% }) %></div></div>
+</main></body></html>

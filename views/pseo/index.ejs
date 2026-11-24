@@ -1,0 +1,19 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('../partials/crumbs') %>
+    <h1><%= kind === 'states' ? 'Business funding in all 50 states' : 'Business funding by industry' %></h1>
+    <p class="lede"><%= kind === 'states' ? 'Pick your state to see local funding options.' : 'See how businesses like yours use working capital.' %></p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+<section class="s"><div class="wrap">
+  <% if (kind === 'states') { %>
+    <ul class="states-grid"><% allStates.forEach(function (st) { %><li><a href="/business-funding/<%= st.slug %>">Business funding in <%= st.name %></a></li><% }) %></ul>
+  <% } else { %>
+    <div class="cards"><% industries.forEach(function (i) { %><a class="card cyan" href="/industries/<%= i.slug %>"><h3><%= i.name %></h3><p><%= i.pain %></p><span class="more">Learn more →</span></a><% }) %></div>
+  <% } %>
+</div></section>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,81 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('../partials/crumbs') %>
+    <span class="eyebrow" style="color:var(--yellow)"><%= page.eyebrow %></span>
+    <h1><%= page.h1 %></h1>
+    <p class="lede"><%= page.intro[0] %></p>
+    <div class="actions">
+      <a class="btn btn-red btn-lg" href="/apply<%= page.service ? '?service=' + page.service.slug : '' %>" data-track="apply" data-track-label="SEO page Apply">Apply in 5 Minutes</a>
+      <a class="btn btn-ghost btn-lg" href="<%= site.phoneHref %>" data-track="phone" data-track-label="SEO page phone">Call <%= site.phone %></a>
+    </div>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+
+<section class="s">
+  <div class="wrap svc-grid">
+    <article class="prose">
+      <% page.intro.slice(1).forEach(function (p) { %><p class="lede"><%= p %></p><% }) %>
+
+      <% if (page.kind === 'state') { %>
+        <h2>Funding options for <%= page.state.name %> businesses</h2>
+        <div class="cards" style="grid-template-columns:1fr 1fr">
+          <% page.services.forEach(function (s) { %><a class="card <%= s.accent %>" href="/services/<%= s.slug %>/<%= page.state.slug %>"><h3><%= s.name %> in <%= page.state.name %></h3><p><%= s.short %></p><span class="more">Learn more →</span></a><% }) %>
+        </div>
+        <h2>Cities we serve in <%= page.state.name %></h2>
+        <ul class="chips"><% page.cities.forEach(function (c) { %><li><span><%= c %></span></li><% }) %></ul>
+        <h2><%= page.state.name %> industries we fund</h2>
+        <ul class="chips"><% page.industries.forEach(function (i) { %><li><a href="/industries/<%= i.slug %>"><%= i.name %></a></li><% }) %></ul>
+      <% } %>
+
+      <% if (page.kind === 'service-state') { %>
+        <h2><%= page.service.name %> at a glance</h2>
+        <dl class="glance"><% page.service.features.forEach(function (f) { %><div><dt><%= f[0] %></dt><dd><%= f[1] %></dd></div><% }) %><div><dt>Service area</dt><dd>All of <%= page.state.name %></dd></div></dl>
+        <div class="two">
+          <div class="box"><h3>Best for</h3><ul class="ticks cyan"><% page.service.bestFor.forEach(function (b) { %><li><%= b %></li><% }) %></ul></div>
+          <div class="box"><h3>What you’ll need</h3><ul class="ticks"><% page.service.requirements.forEach(function (b) { %><li><%= b %></li><% }) %></ul></div>
+        </div>
+        <h2>Serving businesses across <%= page.state.name %></h2>
+        <p>We fund <%= page.service.name.toLowerCase() %> requests from businesses in <%= page.cities.join(', ') %> and every other city in <%= page.state.name %>. <a href="/services/<%= page.service.slug %>">Read the full <%= page.service.name.toLowerCase() %> guide</a> or see <a href="/business-funding/<%= page.state.slug %>">all funding options in <%= page.state.name %></a>.</p>
+        <h2>Other funding in <%= page.state.name %></h2>
+        <ul class="chips"><% page.otherServices.forEach(function (s) { %><li><a href="/services/<%= s.slug %>/<%= page.state.slug %>"><%= s.name %> in <%= page.state.abbr %></a></li><% }) %></ul>
+      <% } %>
+
+      <% if (page.kind === 'industry' || page.kind === 'industry-service') { %>
+        <h2>How <%= page.industry.short.toLowerCase() %> owners use funding</h2>
+        <ul class="ticks cyan"><% page.industry.uses.forEach(function (u) { %><li><%= u %></li><% }) %></ul>
+        <% if (page.kind === 'industry-service') { %>
+          <h2><%= page.service.name %> at a glance</h2>
+          <dl class="glance"><% page.service.features.forEach(function (f) { %><div><dt><%= f[0] %></dt><dd><%= f[1] %></dd></div><% }) %></dl>
+        <% } %>
+        <h2>Best-fit options for <%= page.industry.name.toLowerCase() %></h2>
+        <div class="cards" style="grid-template-columns:1fr 1fr">
+          <% page.services.forEach(function (s) { %><a class="card <%= s.accent %>" href="/industries/<%= page.industry.slug %>/<%= s.slug %>"><h3><%= s.name %></h3><p><%= s.short %></p><span class="more">For <%= page.industry.short.toLowerCase() %> businesses →</span></a><% }) %>
+        </div>
+        <h2>Other industries we fund</h2>
+        <ul class="chips"><% page.otherIndustries.forEach(function (i) { %><li><a href="/industries/<%= i.slug %>"><%= i.name %></a></li><% }) %></ul>
+      <% } %>
+
+      <h2>Frequently asked questions</h2>
+      <%- include('../partials/faq-list', { items: page.faqs }) %>
+
+      <% if (page.neighbors) { %>
+        <h2>Nearby states</h2>
+        <ul class="chips"><% page.neighbors.forEach(function (n) { %><li><a href="<%= page.service ? '/services/' + page.service.slug + '/' + n.slug : '/business-funding/' + n.slug %>"><%= page.service ? page.service.name + ' in ' + n.name : n.name %></a></li><% }) %></ul>
+      <% } %>
+    </article>
+    <aside class="sticky">
+      <div class="side-card">
+        <h3>Get funded in as little as 24 hours</h3>
+        <ul class="checks" style="flex-direction:column;gap:8px;margin:14px 0 18px"><li>Approval in hours</li><li>All credit considered</li><li>Free to apply</li></ul>
+        <a class="btn btn-red btn-block" href="/apply" data-track="apply" data-track-label="SEO sidebar Apply">Apply Now</a>
+        <a class="tel" href="<%= site.phoneHref %>" data-track="phone" data-track-label="SEO sidebar phone">or call <%= site.phone %></a>
+      </div>
+      <nav class="side-links" aria-label="Services"><h4>Funding options</h4><ul><% services.forEach(function (o) { %><li><a href="/services/<%= o.slug %>"><%= o.name %></a></li><% }) %></ul></nav>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

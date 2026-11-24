@@ -1,0 +1,153 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <img class="mark-bg" src="/img/mark.png" alt="" width="620" height="620" fetchpriority="low">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--yellow)">Small business funding · Nationwide</span>
+      <h1>Fuel your business <em>today.</em> <span class="r">Not next quarter.</span></h1>
+      <p class="lede">Merchant cash advances, lines of credit, term loans and more — approved in hours, funded in as little as 24 hours. One simple application, every option you qualify for, and no hidden fees.</p>
+      <div class="actions">
+        <a class="btn btn-red btn-lg" href="/apply" data-track="apply" data-track-label="Hero Apply">Apply in 5 Minutes</a>
+        <a class="btn btn-ghost btn-lg" href="<%= site.phoneHref %>" data-track="phone" data-track-label="Hero phone"><%- include('partials/icon', { name: 'phone' }) %> <%= site.phone %></a>
+      </div>
+      <ul class="checks">
+        <li>Free to apply</li><li>All credit considered</li><li>No collateral options</li>
+      </ul>
+    </div>
+
+    <form class="qs" action="/apply" method="get" aria-labelledby="qs-h">
+      <h2 id="qs-h">See what you qualify for</h2>
+      <p class="sub">Three quick questions. No credit check to start.</p>
+      <label for="qs-amt">How much do you need? <output id="qs-out" for="qs-amt">$50,000</output></label>
+      <input id="qs-amt" name="amount" type="range" min="5000" max="500000" step="5000" value="50000">
+      <span class="lbl" style="display:block;font-weight:700;color:var(--ink);font-size:.92rem;margin:14px 0 6px" id="qs-tib">Time in business</span>
+      <div class="seg" role="radiogroup" aria-labelledby="qs-tib">
+        <input type="radio" id="t1" name="tib" value="lt6"><label for="t1">&lt; 6 mo</label>
+        <input type="radio" id="t2" name="tib" value="6-12" checked><label for="t2">6–12 mo</label>
+        <input type="radio" id="t3" name="tib" value="1plus"><label for="t3">1 yr +</label>
+      </div>
+      <span class="lbl" style="display:block;font-weight:700;color:var(--ink);font-size:.92rem;margin:14px 0 6px" id="qs-rev">Monthly revenue</span>
+      <div class="seg" role="radiogroup" aria-labelledby="qs-rev">
+        <input type="radio" id="r1" name="rev" value="lt15"><label for="r1">&lt; $15K</label>
+        <input type="radio" id="r2" name="rev" value="15-50" checked><label for="r2">$15–50K</label>
+        <input type="radio" id="r3" name="rev" value="50plus"><label for="r3">$50K +</label>
+      </div>
+      <button class="btn btn-red btn-block btn-lg" type="submit" data-track="apply" data-track-label="Quick-start See my options">See My Options <%- include('partials/icon', { name: 'arrow' }) %></button>
+      <p class="fine"><%- include('partials/icon', { name: 'lock' }).replace('<svg', '<svg width="12" height="12" style="display:inline;vertical-align:-1px"') %> Secure &amp; encrypted · Won’t affect your credit</p>
+    </form>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+
+<section class="promises" aria-label="Why owners choose us">
+  <div class="wrap"><ul>
+    <% site.promises.forEach(function (p) { %><li><b><%= p.big %></b><span><%= p.small %></span></li><% }) %>
+  </ul></div>
+</section>
+
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">Funding options</span>
+      <h2>Five ways to fuel your business</h2>
+      <p class="lede">Every business is different, so we don’t push one product. Apply once and we’ll match you with the option that fits how your business actually makes money.</p>
+    </div>
+    <div class="cards">
+      <% services.forEach(function (s, i) { %>
+      <a class="card <%= s.accent %>" href="/services/<%= s.slug %>">
+        <span class="ic"><%- include('partials/icon', { name: s.icon }) %></span>
+        <h3><%= s.name %></h3>
+        <p><%= s.short %></p>
+        <span class="more">Learn more <%- include('partials/icon', { name: 'arrow' }).replace('<svg', '<svg width="16" height="16"') %></span>
+      </a>
+      <% }) %>
+      <a class="card feature" href="/services">
+        <span class="ic"><%- include('partials/icon', { name: 'chart' }) %></span>
+        <h3>Not sure which one?</h3>
+        <p>See all five side by side — speed, repayment, credit requirements and what each is best for.</p>
+        <span class="more">Compare options →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="s dark" id="how">
+  <div class="wrap">
+    <div class="s-head center">
+      <span class="eyebrow" style="color:var(--cyan)">How it works</span>
+      <h2>Apply. Get approved. Get funded.</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Apply online</h3><p>A 5-minute application and your last few months of bank statements. No piles of paperwork.</p></li>
+      <li><h3>Get approved</h3><p>A funding specialist reviews your file and walks you through every offer — usually within hours.</p></li>
+      <li><h3>Receive funds</h3><p>Pick the offer that fits, sign electronically, and funds can land in as little as 24 hours.</p></li>
+    </ol>
+    <p class="center" style="margin-top:34px"><a class="btn btn-cyan" href="/how-it-works">See the full process</a></p>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">Compare</span>
+      <h2>Which funding fits your business?</h2>
+    </div>
+    <%- include('partials/compare') %>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Why BizFuel Capital</span>
+      <h2>Honest funding. No surprises.</h2>
+      <p class="lede">We built BizFuel Capital around a simple idea: business owners deserve straight answers and fast decisions.</p>
+      <ul class="ticks">
+        <li><b>Transparent terms.</b> Every cost is in your agreement before you sign — no hidden fees.</li>
+        <li><b>Repayment that fits cash flow.</b> Options tied to your sales, or fixed predictable payments.</li>
+        <li><b>Credit isn’t everything.</b> We focus on how your business performs, not just a score.</li>
+        <li><b>A real person.</b> A dedicated funding specialist from application to funding.</li>
+      </ul>
+      <a class="btn btn-line" href="/about">About us</a>
+    </div>
+    <blockquote class="quote">
+      <img src="/img/mark-192.png" alt="" width="64" height="64" loading="lazy">
+      <p>“Our product is better than the competition because it’s built on honesty, trust and integrity.”</p>
+      <cite>The BizFuel Capital team</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">Industries we fund</span>
+      <h2>Built for the businesses that keep Main Street running</h2>
+    </div>
+    <ul class="chips">
+      <% industries.forEach(function (i) { %><li><a href="<%= pseoOn ? '/industries/' + i.slug : '/solutions#' + i.slug %>"><%= i.name %></a></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <span class="eyebrow">FAQs</span>
+      <h2>Questions owners ask us</h2>
+      <p>Can’t find your answer? Call <a href="<%= site.phoneHref %>" data-track="phone" data-track-label="FAQ section phone"><%= site.phone %></a> and talk to a real person.</p>
+      <a class="btn btn-line" href="/faqs">All FAQs</a>
+    </div>
+    <%- include('partials/faq-list', { items: [
+      ['How fast can I get funded?', 'Most complete applications get a decision within hours. Once you sign, funds can land in as little as 24 hours.'],
+      ['Can I qualify with bad credit?', 'Yes. For merchant cash advances and revenue based financing, consistent revenue matters more than your credit score.'],
+      ['What do I need to apply?', 'A 5-minute online application, your business tax ID and your last 3–4 months of business bank statements.'],
+      ['Does applying cost anything?', 'No. Applying is free and there’s no obligation to accept an offer.'],
+    ] }) %>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

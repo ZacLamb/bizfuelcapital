@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('partials/crumbs') %>
+    <span class="eyebrow" style="color:var(--yellow)">About us</span>
+    <h1>Honesty, trust and integrity — at funding speed</h1>
+    <p class="lede"><%= site.name %> helps small businesses across the country get the working capital they need, without the runaround.</p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+<section class="s">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Our story</span>
+      <h2>Built for owners the banks overlook</h2>
+      <p>Traditional banks move slowly and say no often. Meanwhile, payroll is due, equipment breaks and opportunities don’t wait. <%= site.name %> exists to close that gap.</p>
+      <p>We offer <a href="/services/merchant-cash-advance">merchant cash advances</a>, <a href="/services/revenue-based-financing">revenue based financing</a>, <a href="/services/business-line-of-credit">business lines of credit</a>, <a href="/services/term-loans">term loans</a> and <a href="/services/asset-based-lending">asset based lending</a> — so instead of forcing your business into one product, we find the one that fits.</p>
+      <p>Based in <%= site.address.city %>, <%= site.address.state %>, we fund businesses in all 50 states.</p>
+    </div>
+    <blockquote class="quote">
+      <img src="/img/mark-192.png" alt="" width="64" height="64" loading="lazy">
+      <p>“A price that can’t be beat — and reviews that tell it all.”</p>
+      <cite><%= site.name %></cite>
+    </blockquote>
+  </div>
+</section>
+<section class="s alt">
+  <div class="wrap">
+    <div class="s-head center"><span class="eyebrow">What we stand for</span><h2>Our promises to you</h2></div>
+    <div class="cards">
+      <div class="card cyan"><span class="ic"><%- include('partials/icon', { name: 'shield' }) %></span><h3>Transparency</h3><p>Every cost is spelled out before you sign. No hidden fees, no fine-print surprises.</p></div>
+      <div class="card red"><span class="ic"><%- include('partials/icon', { name: 'bolt' }) %></span><h3>Speed</h3><p>Decisions in hours and funding in as little as 24 hours, because your business can’t wait weeks.</p></div>
+      <div class="card cyan"><span class="ic"><%- include('partials/icon', { name: 'phone' }) %></span><h3>Real people</h3><p>A dedicated funding specialist you can actually call — from your first question to funding day.</p></div>
+    </div>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

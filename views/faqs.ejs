@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('partials/crumbs') %>
+    <span class="eyebrow" style="color:var(--yellow)">FAQs</span>
+    <h1>Business funding questions, answered</h1>
+    <p class="lede">Everything you need to know about applying, approval, funding and repayment.</p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+<section class="s">
+  <div class="wrap svc-grid">
+    <div>
+      <% faqs.forEach(function (c) { %><h3 class="faq-cat" style="font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:36px 0 6px"><%= c.cat %></h3><%- include('partials/faq-list', { items: c.items }) %><% }) %>
+      <h3 style="font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:36px 0 6px">By funding type</h3>
+      <div class="faq">
+        <% services.forEach(function (s) { %><details><summary><%= s.faqs[0][0] %></summary><div><p><%= s.faqs[0][1] %> <a href="/services/<%= s.slug %>">More about <%= s.name.toLowerCase() %> →</a></p></div></details><% }) %>
+      </div>
+    </div>
+    <aside class="sticky">
+      <div class="side-card">
+        <h3>Still have questions?</h3>
+        <p>Talk to a funding specialist — no pressure, no obligation.</p>
+        <a class="btn btn-red btn-block" href="/apply" data-track="apply" data-track-label="FAQ sidebar Apply">Apply Now</a>
+        <a class="tel" href="<%= site.phoneHref %>" data-track="phone" data-track-label="FAQ sidebar phone">Call <%= site.phone %></a>
+      </div>
+    </aside>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

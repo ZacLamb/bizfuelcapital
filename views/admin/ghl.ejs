@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><%- include('_style') %><title>GHL fields · Admin</title></head><body>
+<%- include('_nav') %>
+<main>
+  <h1>GHL field mapping</h1>
+  <div class="card mute">Each application field is matched to a contact field in the sub-account by name (Fundara snapshot names first). Anything marked <b>will be created</b> is added automatically on the first real application (turn off with <code>GHL_CREATE_FIELDS=false</code>). Live read of the sub-account — nothing is changed by this page.</div>
+  <% if (error) { %><div class="card"><span class="pill off"><%= error %></span></div><% } else { %>
+  <div class="card"><table><thead><tr><th>Application field</th><th>GHL field</th><th>Status</th></tr></thead><tbody>
+  <% rows.forEach(function (r) { %><tr><td><%= r.label %> <span class="mute">(<%= r.key %>)</span></td><td><%= r.target %></td><td><span class="pill <%= r.status === 'mapped' || r.status === 'standard' ? 'on' : 'warn' %>"><%= r.status %></span></td></tr><% }) %>
+  </tbody></table></div>
+  <% } %>
+</main></body></html>

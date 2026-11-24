@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= meta.title || site.name %></title>
+<% if (meta.description) { %><meta name="description" content="<%= meta.description %>"><% } %>
+<link rel="canonical" href="<%= canonical %>">
+<% if (noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+<meta name="theme-color" content="#0E1430">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= site.name %>">
+<meta property="og:title" content="<%= meta.title || site.name %>">
+<% if (meta.description) { %><meta property="og:description" content="<%= meta.description %>"><% } %>
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= site.url %>/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=4">
+<% jsonld.forEach(function (j) { %><script type="application/ld+json"><%- JSON.stringify(j).replace(/</g, '\\u003c') %></script>
+<% }) %>
+<% if (site.analytics.ga4) { %><script async src="https://www.googletagmanager.com/gtag/js?id=<%= site.analytics.ga4 %>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= site.analytics.ga4 %>');</script><% } %>
+<% if (site.analytics.metaPixel) { %><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<%= site.analytics.metaPixel %>');fbq('track','PageView');</script><% } %>
+</head>
+<body class="has-mcta">
+<a class="skip" href="#main">Skip to content</a>
+<% if (typeof preview !== 'undefined' && preview) { %><div class="preview-bar">Preview: programmatic SEO is OFF. Only you (admin) can see this page. Set PSEO_ENABLED=true in Railway to publish.</div><% } %>

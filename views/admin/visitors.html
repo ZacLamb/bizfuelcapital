@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Visitors · BizFuel Capital Admin</title>
+<link rel="icon" href="/favicon.png" />
+<!-- Same dashboard as fundara.co / RGS (ported from ZacLamb/dumpdogs); renders from /api/admin/visitors (admin cookie). -->
+<style>
+  :root { --navy:#0E1430; --mint:#00AEEF; --blue:#EE3124; --line:#E1E7F0; --mute:#5B6880; --paper:#F5F8FC; --ink:#0F1722; --hot:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--paper); color:var(--ink); font-size:15px; line-height:1.5; }
+  a { color: var(--blue); }
+  header { background: var(--navy); color:#fff; border-bottom: 3px solid var(--mint); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px; }
+  .brand { font-weight:800; font-size:1.2rem; }
+  .brand span { background: linear-gradient(90deg,var(--mint),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .brand small { display:block; font-weight:600; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#8FA3C4; }
+  .range { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .range button, .range a { font:600 .82rem/1 inherit; font-family:inherit; padding:9px 12px; border:1px solid #2A3550; color:#fff; background:transparent; border-radius:8px; cursor:pointer; text-decoration:none; }
+  .range button.on { background: linear-gradient(90deg,var(--mint),var(--blue)); color:var(--navy); border-color:transparent; }
+  .range button:hover, .range a:hover { border-color:#8FA3C4; }
+  main.wrap { padding-top: 22px; padding-bottom: 60px; }
+  .note { padding:10px 14px; border-left:4px solid var(--blue); background:#fff; margin-bottom:16px; font-size:.92rem; border-radius:6px; }
+  .note.warn { border-color: var(--hot); }
+  .note.ok { border-color: var(--mint); }
+  .kpis { display:grid; grid-template-columns: repeat(6, 1fr); gap:12px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-top:4px solid var(--navy); padding:14px 16px; border-radius:10px; }
+  .kpi b { display:block; font-size:2rem; font-weight:800; line-height:1.1; font-variant-numeric: tabular-nums; }
+  .kpi span { font-weight:700; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); }
+  .kpi.mint { border-top-color: var(--mint); } .kpi.blue { border-top-color: var(--blue); }
+  .grid { display:grid; grid-template-columns: 1.4fr 1fr; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; min-width:0; }
+  .card h2 { margin:0 0 12px; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+  .span2 { grid-column: 1 / -1; }
+  .chart { display:flex; align-items:flex-end; gap:3px; height:170px; border-bottom:2px solid var(--navy); padding-top:18px; }
+  .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0; position:relative; }
+  .bar { width:100%; max-width:34px; background: linear-gradient(180deg,var(--blue),var(--mint)); border-radius:4px 4px 0 0; min-height:2px; }
+  .col em { position:absolute; font-style:normal; font-weight:700; font-size:.7rem; color:var(--mute); transform: translateY(-16px); }
+  .xl { display:flex; gap:3px; margin-top:6px; }
+  .xl span { flex:1; text-align:center; font-size:.68rem; color:var(--mute); white-space:nowrap; overflow:hidden; }
+  .rows { list-style:none; margin:0; padding:0; }
+  .rows li { display:grid; grid-template-columns: 1fr auto; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); position:relative; }
+  .rows li:last-child { border-bottom:0; }
+  .rows .fill { position:absolute; left:0; bottom:-1px; height:3px; background: linear-gradient(90deg,var(--mint),var(--blue)); opacity:.7; }
+  .rows b { font-variant-numeric: tabular-nums; }
+  .empty { color:var(--mute); font-size:.92rem; }
+  .feed { list-style:none; margin:0; padding:0; max-height:640px; overflow:auto; }
+  .feed li { padding:10px 0; border-bottom:1px solid var(--line); }
+  .who { font-weight:700; }
+  .who.lead { color: var(--blue); }
+  .tag { display:inline-block; font-weight:700; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; padding:3px 7px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+  .tag.lead { background: rgba(58,160,255,.14); color:#1F6FC0; }
+  .tag.live { background: rgba(0,229,176,.18); color:#037A5E; }
+  .tag.hot { background: rgba(180,35,24,.1); color: var(--hot); }
+  .meta { color:var(--mute); font-size:.82rem; }
+  .pages { font-size:.88rem; margin-top:3px; }
+  .pages .hot { color: var(--hot); font-weight:600; }
+  .tbl { width:100%; border-collapse:collapse; font-size:.9rem; }
+  .tbl th { text-align:left; font-weight:700; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); padding:8px 8px 8px 0; border-bottom:2px solid var(--navy); white-space:nowrap; }
+  .tbl td { padding:9px 8px 9px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tblwrap { overflow-x:auto; }
+  .num { text-align:right; font-variant-numeric: tabular-nums; }
+  footer { color:var(--mute); font-size:.8rem; margin-top:24px; }
+  @media (max-width: 980px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi b { font-size:1.6rem; } .xl span:nth-child(even) { visibility:hidden; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">BizFuel Capital<span>.</span> admin<small>Website visitors &amp; clicks</small></div>
+    <div class="range" id="range">
+      <button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button>
+      <button id="digestBtn" title="Email yesterday's summary now">Send digest now</button>
+      <a href="/admin">Admin &rarr;</a>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"><p class="empty">Loading…</p></main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+let days = Number(localStorage.getItem('saDays') || 7) || 7, flash = '';
+
+async function load() {
+  document.querySelectorAll('#range [data-d]').forEach((b) => b.classList.toggle('on', Number(b.dataset.d) === days));
+  const r = await fetch('/api/admin/visitors?days=' + days, { credentials: 'same-origin' });
+  if (r.status === 401) { location.href = '/admin/login?next=/admin/visitors'; return; }
+  const s = await r.json();
+  if (!r.ok) { $('#app').innerHTML = `<div class="note warn">${esc(s.error || 'Could not load visitor data.')}</div>`; return; }
+  render(s);
+}
+
+function listCard(title, arr, empty) {
+  const m = Math.max(1, ...arr.map((x) => x[1]));
+  return `<section class="card"><h2>${title}</h2>${!arr.length ? `<p class="empty">${empty}</p>` :
+    `<ul class="rows">${arr.map(([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b><i class="fill" style="width:${(n / m) * 100}%"></i></li>`).join('')}</ul>`}</section>`;
+}
+
+function render(s) {
+  const t = s.totals;
+  const max = Math.max(1, ...s.daily.map((d) => d.visits));
+  const step = s.days > 30 ? 7 : s.days > 7 ? 3 : 1;
+  const chart = `<div class="chart" role="img" aria-label="Visits per day">${s.daily.map((d) => `<div class="col" title="${d.day}: ${d.visits} visits, ${d.views} page views">${s.days <= 30 && d.visits ? `<em style="bottom:${(d.visits / max) * 100}%">${d.visits}</em>` : ''}<div class="bar" style="height:${(d.visits / max) * 100}%"></div></div>`).join('')}</div>
+    <div class="xl">${s.daily.map((d, i) => { const dt = new Date(d.day + 'T12:00:00'); return `<span>${(i % step === 0 || i === s.daily.length - 1) ? (dt.getMonth() + 1) + '/' + dt.getDate() : ''}</span>`; }).join('')}</div>`;
+  const feed = s.feed.map((f) => `<li>
+      <span class="who ${f.isLead ? 'lead' : ''}">${esc(f.who)}</span>${f.isLead ? '<span class="tag lead">Lead</span>' : ''}${f.live ? '<span class="tag live">Live</span>' : ''}${f.hot ? '<span class="tag hot">High intent</span>' : ''}
+      <div class="meta">${esc(f.when)} · ${esc(f.source)} · ${esc(f.device)} · ${f.pages.length} page${f.pages.length === 1 ? '' : 's'}</div>
+      <div class="pages">${f.pages.map((p) => `<span class="${p.hot ? 'hot' : ''}">${esc(p.label)}</span>`).join(' → ')}</div>${f.clicks && f.clicks.length ? `<div class="meta">Clicked: ${f.clicks.map(esc).join(' · ')}</div>` : ''}</li>`).join('');
+  const leads = s.leads.map((l) => `<tr>
+      <td><b>${esc(l.name || '—')}</b>${l.company ? `<div class="meta">${esc(l.company)}</div>` : ''}${l.email ? `<div class="meta"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></div>` : ''}</td>
+      <td>${l.phone ? `<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a>` : '—'}</td>
+      <td>${esc(l.kinds)}${l.amount ? `<div class="meta">${esc(l.amount)}</div>` : ''}</td>
+      <td>${esc(l.source || '—')}</td><td>${esc(l.created)}</td><td class="num">${l.visits}</td><td>${esc(l.lastSeen)}</td></tr>`).join('');
+
+  $('#app').innerHTML = `
+    ${flash}
+    ${s.alertsConfigured ? '' : '<div class="note warn">Alerts are off: set <code>ALERT_WEBHOOK_URL</code> in Railway to get returning-lead alerts and the daily digest.</div>'}
+    <section class="kpis">
+      <div class="kpi"><b>${t.visits}</b><span>Visits</span></div>
+      <div class="kpi"><b>${t.visitors}</b><span>Unique visitors</span></div>
+      <div class="kpi mint"><b>${t.applications}</b><span>Applications</span></div>
+      <div class="kpi blue"><b>${t.calls}</b><span>Phone clicks</span></div>
+      <div class="kpi"><b>${t.conversion}%</b><span>Visitor → lead</span></div>
+      <div class="kpi mint"><b>${t.returning}</b><span>Returning leads</span></div>
+    </section>
+    <div class="grid">
+      <section class="card span2"><h2>Visits per day · ${t.views} page views${t.live ? ` · <span style="color:#037A5E">${t.live} on site now</span>` : ''}</h2>${chart}</section>
+      <section class="card"><h2>Live visitor feed</h2>${s.feed.length ? `<ul class="feed">${feed}</ul>` : '<p class="empty">No visits yet in this range.</p>'}</section>
+      <div style="display:grid;gap:14px;align-content:start;min-width:0">
+        ${listCard('Where visitors come from', s.sources, 'No visits yet.')}
+        ${listCard('Clicks by type · ' + t.clicks + ' total', s.clickTypes, 'No clicks yet.')}
+        ${listCard('Top clicks', s.topClicks, 'No clicks yet.')}
+        ${listCard('Sections', s.groups, 'No visits yet.')}
+        ${listCard('Top pages', s.pages, 'No visits yet.')}
+        ${listCard('Devices', s.devices, 'No visits yet.')}
+      </div>
+      <section class="card span2"><h2>Leads from the website</h2>${!s.leads.length ? '<p class="empty">No leads linked yet. When someone applies or uses the contact form, they show up here, and you get an alert each time they come back.</p>' :
+        `<div class="tblwrap"><table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Became a lead by</th><th>Found us via</th><th>First seen</th><th class="num">Visits</th><th>Last seen</th></tr></thead><tbody>${leads}</tbody></table></div>`}</section>
+    </div>
+    <footer>Times in ${esc(s.tz.replace('_', ' '))}. Your own visits aren't counted on browsers where you've opened this page. Refreshes every minute. Page views are kept 180 days; no IP addresses are stored.</footer>`;
+  flash = '';
+}
+
+document.querySelectorAll('#range [data-d]').forEach((b) => b.addEventListener('click', () => { days = Number(b.dataset.d); try { localStorage.setItem('saDays', days); } catch {} load(); }));
+$('#digestBtn').addEventListener('click', async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = 'Sending…';
+  const r = await fetch('/api/admin/visitors/send-digest', { method: 'POST', credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
+  flash = r.ok ? '<div class="note ok">Digest sent.</div>' : `<div class="note warn">Digest couldn't be sent${r.configured === false ? ': ALERT_WEBHOOK_URL is not set in Railway' : ''}.</div>`;
+  b.disabled = false; b.textContent = 'Send digest now'; load();
+});
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

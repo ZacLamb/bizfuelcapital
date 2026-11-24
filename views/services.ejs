@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('partials/crumbs') %>
+    <span class="eyebrow" style="color:var(--yellow)">Our services</span>
+    <h1>Business funding options, side by side</h1>
+    <p class="lede">From same-week working capital to long-term financing, here’s every way <%= site.name %> can fund your business — and how to tell which one fits.</p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="cards">
+      <% services.forEach(function (s) { %>
+      <a class="card <%= s.accent %>" href="/services/<%= s.slug %>">
+        <span class="ic"><%- include('partials/icon', { name: s.icon }) %></span>
+        <h3><%= s.name %></h3>
+        <p><%= s.short %></p>
+        <span class="more">Explore <%= s.name %> →</span>
+      </a>
+      <% }) %>
+      <a class="card feature" href="/apply" data-track="apply" data-track-label="Services page feature card">
+        <span class="ic"><%- include('partials/icon', { name: 'bolt' }) %></span>
+        <h3>Let us match you</h3>
+        <p>Apply once. A funding specialist reviews your business and shows every option you qualify for.</p>
+        <span class="more">Start application →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="s-head"><span class="eyebrow">Compare</span><h2>Speed, repayment and credit at a glance</h2></div>
+    <%- include('partials/compare') %>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="s-head"><span class="eyebrow">Quick guide</span><h2>Which one should I choose?</h2></div>
+    <div class="two">
+      <div class="box"><h3>Need cash this week?</h3><p>A <a href="/services/merchant-cash-advance">merchant cash advance</a> is the fastest option and works with most credit profiles. If your revenue is steady and growing, <a href="/services/revenue-based-financing">revenue based financing</a> gives you payments that flex with sales.</p></div>
+      <div class="box"><h3>Want a safety net?</h3><p>A <a href="/services/business-line-of-credit">business line of credit</a> lets you draw only what you need, when you need it — and pay only on what you use.</p></div>
+      <div class="box"><h3>Making a big purchase?</h3><p><a href="/services/term-loans">Term loans and traditional financing</a> give you a lump sum with fixed, predictable payments — ideal for equipment and expansion.</p></div>
+      <div class="box"><h3>Have receivables or inventory?</h3><p><a href="/services/asset-based-lending">Asset based lending</a> turns invoices, inventory and equipment into a revolving line with less paperwork than a bank.</p></div>
+    </div>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

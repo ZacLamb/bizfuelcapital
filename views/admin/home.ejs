@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><%- include('_style') %><title>Admin · BizFuel Capital</title></head><body>
+<%- include('_nav') %>
+<main>
+  <h1>Overview</h1>
+  <div class="grid">
+    <div class="card"><h2>GHL application sync</h2><p><span class="pill <%= ghlOn ? 'on' : 'off' %>"><%= ghlOn ? 'Connected' : 'Not configured' %></span></p><p class="mute">Applications create/update a contact, fill every field, attach the PDF and bank statements.</p><a href="/admin/ghl">Check field mapping →</a><br><a href="/admin/sample-pdf" target="_blank">Preview sample PDF →</a></div>
+    <div class="card"><h2>Visitor &amp; click tracking <span class="mute">($499 plan)</span></h2><p><span class="pill <%= trackingReady ? 'on' : tracking ? 'warn' : 'off' %>"><%= trackingReady ? 'On' : tracking ? 'Enabled — needs DATABASE_URL' : 'Off' %></span></p><p class="mute">Set <code>TRACKING_ENABLED=true</code> and add a Postgres database to turn on.</p><a href="/admin/visitors">Open dashboard →</a></div>
+    <div class="card"><h2>Programmatic SEO <span class="mute">($499 plan)</span></h2><p><span class="pill <%= pseoOn ? 'on' : 'off' %>"><%= pseoOn ? 'LIVE' : 'Built, not live' %></span></p><p class="mute"><%= pseoCount %> pages ready. Set <code>PSEO_ENABLED=true</code> to publish them, link them and add them to the sitemap.</p><a href="/admin/seo">Preview pages →</a></div>
+  </div>
+  <form method="post" action="/admin/logout"><button class="btn" style="background:#6B7488">Sign out</button></form>
+</main></body></html>

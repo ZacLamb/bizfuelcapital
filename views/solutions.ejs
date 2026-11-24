@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('partials/crumbs') %>
+    <span class="eyebrow" style="color:var(--yellow)">Solutions</span>
+    <h1>Funding solutions for your industry</h1>
+    <p class="lede">Every industry has its own cash-flow rhythm. Here’s how owners like you use <%= site.name %> — and which funding options fit best.</p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+<section class="s">
+  <div class="wrap">
+    <div class="cards">
+      <% industries.forEach(function (i, n) { %>
+      <article class="card <%= n % 2 ? 'red' : 'cyan' %>" id="<%= i.slug %>">
+        <h3><%= i.name %></h3>
+        <p><%= i.pain %></p>
+        <ul class="ticks cyan" style="font-size:.95rem"><% i.uses.forEach(function (u) { %><li><%= u %></li><% }) %></ul>
+        <p style="flex:0;font-size:.92rem;margin-bottom:12px"><b style="color:var(--ink)">Best fit:</b>
+          <% i.services.forEach(function (sl, k) { const sv = services.find(function (x) { return x.slug === sl; }); %><a href="<%= pseoOn ? '/industries/' + i.slug + '/' + sl : '/services/' + sl %>"><%= sv.name %></a><%= k < i.services.length - 1 ? ', ' : '' %><% }) %>
+        </p>
+        <% if (pseoOn) { %><a class="more" href="/industries/<%= i.slug %>"><%= i.short %> funding →</a><% } else { %><a class="more" href="/apply" data-track="apply" data-track-label="Solutions <%= i.short %> Apply">Apply now →</a><% } %>
+      </article>
+      <% }) %>
+    </div>
+    <p class="center" style="margin-top:40px">Don’t see your industry? We fund most small businesses. <a href="/contact">Ask a funding specialist</a>.</p>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

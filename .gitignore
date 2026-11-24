@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+sample-application.pdf
+.DS_Store

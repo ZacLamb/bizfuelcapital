@@ -1,0 +1,195 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%
+  function inp(name, label, o) {
+    o = o || {};
+    const req = o.req ? ' required' : '';
+    const cls = o.c ? 'f ' + o.c : 'f';
+    const id = 'a-' + name;
+    let ctrl;
+    if (o.select) {
+      ctrl = '<select id="' + id + '" name="' + name + '"' + req + (o.ac ? ' autocomplete="' + o.ac + '"' : '') + '><option value="">Select…</option>' + o.select.map(function (v) { return '<option' + (o.val === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select>';
+    } else if (o.area) {
+      ctrl = '<textarea id="' + id + '" name="' + name + '"' + req + ' maxlength="600">' + '</textarea>';
+    } else {
+      ctrl = '<input id="' + id + '" name="' + name + '" type="' + (o.type || 'text') + '"' + req + (o.ac ? ' autocomplete="' + o.ac + '"' : ' autocomplete="off"') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.ph ? ' placeholder="' + o.ph + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + (o.val ? ' value="' + o.val + '"' : '') + (o.sens ? ' data-sensitive="1"' : '') + (o.mask ? ' data-mask="' + o.mask + '"' : '') + '>';
+    }
+    return '<div class="' + cls + '"><label for="' + id + '">' + label + (o.req ? ' <span class="req">*</span>' : '') + '</label>' + ctrl + (o.hint ? '<span class="hint">' + o.hint + '</span>' : '') + '<span class="err" aria-live="polite"></span></div>';
+  }
+  function radios(name, label, opts, req) {
+    return '<div class="f" role="radiogroup" aria-labelledby="lbl-' + name + '"><span class="lbl" id="lbl-' + name + '">' + label + (req ? ' <span class="req">*</span>' : '') + '</span><div class="radios">' +
+      opts.map(function (v, i) { return '<input type="radio" id="a-' + name + i + '" name="' + name + '" value="' + v + '"' + (req ? ' required' : '') + '><label for="a-' + name + i + '">' + v + '</label>'; }).join('') +
+      '</div><span class="err" aria-live="polite"></span></div>';
+  }
+%>
+<section class="hero hero-sm">
+  <div class="wrap">
+    <%- include('partials/crumbs') %>
+    <span class="eyebrow" style="color:var(--yellow)">Funding application</span>
+    <h1>Apply for business funding</h1>
+    <p class="lede">About 5 minutes. Free and no obligation. Your information is encrypted and used only to evaluate your request.</p>
+  </div>
+  <div class="bars"><i></i><i></i></div>
+</section>
+
+<section class="s" style="padding-top:56px">
+  <div class="wrap apply-wrap">
+    <ol class="stepper" id="stepper" aria-label="Application steps">
+      <li class="on"><b>1</b>Business</li>
+      <li><b>2</b>Business details</li>
+      <li><b>3</b>Owner</li>
+      <li><b>4</b>2nd owner</li>
+      <li><b>5</b>Funding</li>
+      <li><b>6</b>Review &amp; sign</li>
+      <li class="secure" style="display:flex"><%- include('partials/icon', { name: 'lock' }) %><span>256-bit encrypted. Sensitive numbers are never saved in your browser.</span></li>
+    </ol>
+
+    <form class="form-card" id="apply-form" novalidate enctype="multipart/form-data">
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+      <fieldset class="step" data-step="1">
+        <legend>Business information</legend>
+        <p class="step-sub">Tell us about the business applying for funding.</p>
+        <div class="f-grid">
+          <%- inp('business_legal_name', 'Business legal name', { req: 1, ac: 'organization', c: 'c3' }) %>
+          <%- inp('dba', 'Doing business as (DBA)', { c: 'c3', hint: 'If different from legal name' }) %>
+          <%- inp('legal_entity', 'Legal entity', { req: 1, select: ENTITY_TYPES, c: 'c2' }) %>
+          <%- inp('state_of_registration', 'State of registration', { req: 1, select: US_STATES, c: 'c2' }) %>
+          <%- inp('federal_tax_id', 'Federal Tax ID (EIN)', { req: 1, im: 'numeric', ph: 'XX-XXXXXXX', mask: 'ein', sens: 1, c: 'c2' }) %>
+          <%- inp('business_start_date', 'Business start date', { req: 1, type: 'date', c: 'c2' }) %>
+          <%- inp('staffed_by', 'Staffed by (employees)', { im: 'numeric', ph: 'e.g. 12', c: 'c2' }) %>
+          <%- inp('company_website', 'Company website', { ac: 'url', ph: 'yourbusiness.com', c: 'c2' }) %>
+          <div class="sub-h">Physical address</div>
+          <%- inp('business_address', 'Street address', { req: 1, ac: 'street-address' }) %>
+          <%- inp('business_city', 'City', { req: 1, c: 'c2' }) %>
+          <%- inp('business_state', 'State', { req: 1, select: US_STATES, c: 'c2 keep' }) %>
+          <%- inp('business_zip', 'Zip', { req: 1, im: 'numeric', max: 10, c: 'c2 keep' }) %>
+          <div class="f"><label class="check"><input type="checkbox" name="mailing_same" id="mailing_same" checked> Mailing address is the same as physical address</label></div>
+          <div class="f" id="mailing-fields" hidden style="display:contents">
+            <%- inp('mailing_address', 'Mailing address') %>
+            <%- inp('mailing_city', 'Mailing city', { c: 'c2' }) %>
+            <%- inp('mailing_state', 'Mailing state', { select: US_STATES, c: 'c2 keep' }) %>
+            <%- inp('mailing_zip', 'Mailing zip', { im: 'numeric', max: 10, c: 'c2 keep' }) %>
+          </div>
+          <div class="sub-h">Business contact</div>
+          <%- inp('business_phone', 'Business phone', { req: 1, type: 'tel', im: 'tel', mask: 'phone', c: 'c3' }) %>
+          <%- inp('business_email', 'Business email', { type: 'email', c: 'c3' }) %>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend>Business details</legend>
+        <p class="step-sub">A few more details about how the business operates.</p>
+        <div class="f-grid">
+          <%- inp('business_description', 'Business description', { req: 1, area: 1, hint: 'What does the business do? e.g. “Full-service Italian restaurant and catering”' }) %>
+          <%- radios('open_bankruptcy', 'Any open bankruptcy?', ['No', 'Yes'], true) %>
+          <%- radios('rent_or_own', 'Business location is…', ['Rent', 'Mortgage', 'Owned'], true) %>
+          <%- inp('monthly_rent', 'Monthly rent or mortgage payment', { im: 'decimal', ph: '$', mask: 'money', c: 'c3' }) %>
+          <%- inp('landlord_contact', 'Landlord contact info (name / number)', { c: 'c3' }) %>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3" hidden>
+        <legend>Owner / principal</legend>
+        <p class="step-sub">The primary owner who will sign the application.</p>
+        <div class="f-grid">
+          <%- inp('owner_name', 'Full legal name', { req: 1, ac: 'name', c: 'c4' }) %>
+          <%- inp('owner_ownership', 'Ownership %', { req: 1, im: 'decimal', max: 5, ph: '100', c: 'c2' }) %>
+          <%- inp('owner_cell', 'Cell phone', { req: 1, type: 'tel', im: 'tel', ac: 'tel', mask: 'phone', c: 'c3' }) %>
+          <%- inp('owner_email', 'Email address', { req: 1, type: 'email', ac: 'email', c: 'c3' }) %>
+          <%- inp('owner_dob', 'Date of birth', { req: 1, type: 'date', ac: 'bday', sens: 1, c: 'c3' }) %>
+          <%- inp('owner_ssn', 'Social Security Number', { req: 1, im: 'numeric', ph: 'XXX-XX-XXXX', mask: 'ssn', sens: 1, c: 'c3', hint: 'Used to verify identity. Never stored in your browser.' }) %>
+          <div class="sub-h">Home address</div>
+          <%- inp('owner_home_address', 'Home address', { req: 1, ac: 'street-address' }) %>
+          <%- inp('owner_city', 'City', { req: 1, c: 'c2' }) %>
+          <%- inp('owner_state', 'State', { req: 1, select: US_STATES, c: 'c2 keep' }) %>
+          <%- inp('owner_zip', 'Zip', { req: 1, im: 'numeric', max: 10, c: 'c2 keep' }) %>
+          <%- inp('owner_business_address', 'Business address', { hint: 'Pre-filled from the business address — edit if different' }) %>
+          <%- inp('owner_contact_info', 'Other contact info', { ph: 'Other phone, best time to reach you…' }) %>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="4" hidden>
+        <legend>2nd owner / principal</legend>
+        <p class="step-sub">Add anyone else who owns 20% or more of the business.</p>
+        <div class="f-grid">
+          <%- radios('has_partner_choice', 'Is there a 2nd owner?', ['No', 'Yes'], true) %>
+          <div id="partner-fields" hidden style="display:contents">
+            <%- inp('partner_name', 'Full legal name', { c: 'c4' }) %>
+            <%- inp('partner_ownership', 'Ownership %', { im: 'decimal', max: 5, c: 'c2' }) %>
+            <%- inp('partner_cell', 'Cell phone', { type: 'tel', im: 'tel', mask: 'phone', c: 'c3' }) %>
+            <%- inp('partner_email', 'Email address', { type: 'email', c: 'c3' }) %>
+            <%- inp('partner_dob', 'Date of birth', { type: 'date', sens: 1, c: 'c3' }) %>
+            <%- inp('partner_ssn', 'Social Security Number', { im: 'numeric', ph: 'XXX-XX-XXXX', mask: 'ssn', sens: 1, c: 'c3' }) %>
+            <%- inp('partner_home_address', 'Home address') %>
+            <%- inp('partner_city', 'City', { c: 'c2' }) %>
+            <%- inp('partner_state', 'State', { select: US_STATES, c: 'c2 keep' }) %>
+            <%- inp('partner_zip', 'Zip', { im: 'numeric', max: 10, c: 'c2 keep' }) %>
+            <%- inp('partner_business_address', 'Business address') %>
+            <%- inp('partner_contact_info', 'Other contact info') %>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="5" hidden>
+        <legend>Funding request</legend>
+        <p class="step-sub">How much you need and what it’s for.</p>
+        <div class="f-grid">
+          <%- inp('requested_amount', 'Requested amount', { req: 1, im: 'decimal', ph: '$', mask: 'money', c: 'c3', val: preset.amount ? Number(preset.amount).toLocaleString('en-US') : '' }) %>
+          <%- inp('use_of_funds', 'What is the capital for?', { req: 1, c: 'c3', ph: preset.service ? preset.service + ' — e.g. inventory' : 'e.g. inventory, payroll, equipment' }) %>
+          <%- inp('gross_annual_sales', 'Gross annual sales (last year’s tax return)', { req: 1, im: 'decimal', ph: '$', mask: 'money', c: 'c3' }) %>
+          <%- inp('monthly_revenue', 'Average monthly revenue (last 3 months)', { req: 1, im: 'decimal', ph: '$', mask: 'money', c: 'c3' }) %>
+          <div class="f">
+            <span class="lbl">Business bank statements <span class="hint" style="font-weight:500">(optional, recommended — last 3–4 months, PDF or photo, 15 MB each)</span></span>
+            <label class="drop" id="drop" for="statements">
+              <b>Drop statements here or tap to upload</b>
+              <span class="hint">Attaching now gets you a decision faster.</span>
+              <input type="file" id="statements" name="statements" accept="application/pdf,image/png,image/jpeg,image/heic" multiple>
+            </label>
+            <ul class="files" id="file-list"></ul>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="6" hidden>
+        <legend>Review &amp; sign</legend>
+        <p class="step-sub">Check your details, then sign below.</p>
+        <div class="review" id="review"></div>
+        <div class="auth" style="margin-top:18px">
+          <b style="color:var(--ink)">Authorization</b>
+          <p style="margin:.4em 0 0">The applicant(s) hereby give written authorization to its assigns, agents, banks, or financial institutions to obtain an investigative or consumer report from a credit bureau or a credit agency and to investigate the references given on any other statement or data obtained from the applicant.</p>
+        </div>
+        <div class="f-grid" style="margin-top:18px">
+          <div class="f"><label class="check"><input type="checkbox" id="agree" required> I certify the information above is true and complete, I agree to the authorization above and the <a href="/terms-conditions" target="_blank">Terms</a>, and I agree that my electronic signature is legally binding. <span class="req">*</span></label><span class="err" aria-live="polite"></span></div>
+          <div class="f"><label class="check"><input type="checkbox" name="sms_consent" value="yes"> I agree to receive calls and text messages from <%= site.name %> about my application, including by automated means. Msg &amp; data rates may apply. Reply STOP to opt out. Consent is not required to get funding.</label></div>
+          <%- inp('signer_name', 'Applicant — type your full name', { req: 1, c: 'c3', ac: 'name' }) %>
+          <div class="f c3"><label>Date</label><input type="text" value="<%= new Date().toLocaleDateString('en-US', { timeZone: site.timezone }) %>" readonly tabindex="-1"></div>
+          <div class="f">
+            <span class="lbl">Applicant signature <span class="req">*</span></span>
+            <div class="sig" data-sig="signature"><canvas aria-label="Draw your signature" role="img"></canvas><span class="line"></span><span class="x">×</span><button type="button" class="clear">Clear</button></div>
+            <span class="hint">Sign with your finger or mouse.</span><span class="err" aria-live="polite"></span>
+          </div>
+          <div id="co-sign" hidden style="display:contents">
+            <%- inp('co_signer_name', 'Co-applicant — type full name', { c: 'c3' }) %>
+            <div class="f">
+              <span class="lbl">Co-applicant signature</span>
+              <div class="sig" data-sig="co_signature"><canvas aria-label="Co-applicant signature" role="img"></canvas><span class="line"></span><span class="x">×</span><button type="button" class="clear">Clear</button></div>
+              <span class="hint">Optional — the 2nd owner can also sign later.</span>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label>Company URL<input name="company_url" tabindex="-1" autocomplete="off"></label></div>
+      <div class="nav-btns">
+        <button type="button" class="btn btn-line" id="back" hidden>Back</button>
+        <span></span>
+        <button type="button" class="btn btn-red" id="next">Continue</button>
+        <button type="submit" class="btn btn-red btn-lg" id="submit" hidden><span class="label">Submit Application</span><span class="sending"><i class="spin"></i> Submitting…</span></button>
+      </div>
+      <div class="form-msg" id="apply-msg" role="alert"></div>
+    </form>
+  </div>
+</section>
+<script src="/js/apply.js?v=4" defer></script>
+<%- include('partials/footer') %>

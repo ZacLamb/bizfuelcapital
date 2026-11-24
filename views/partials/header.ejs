@@ -1,0 +1,34 @@
+<div class="topbar"><div class="wrap">
+  <span class="hide-sm">Funding in as little as 24 hours · All credit profiles considered</span>
+  <span><a href="<%= site.phoneHref %>" data-track="phone" data-track-label="Top bar phone"><%= site.phone %></a> <span class="hide-sm">·</span> <a class="hide-sm" href="mailto:<%= site.email %>"><%= site.email %></a></span>
+</div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="<%= site.name %> home">
+      <img src="/img/mark-192.png" alt="" width="46" height="46">
+      <span><b>BIZFUEL CAPITAL</b><small>Fueling Business Growth</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li class="has-dd">
+          <button class="dd" type="button" aria-expanded="false" aria-controls="dd-services">Services <%- include('icon', { name: 'chev' }).replace('<svg', '<svg width="16" height="16"') %></button>
+          <ul class="dd-menu" id="dd-services">
+            <% services.forEach(function (s) { %><li><a href="/services/<%= s.slug %>"<%- path === '/services/' + s.slug ? ' aria-current="page"' : '' %>><%= s.name %></a></li><% }) %>
+            <li><a class="all" href="/services">Compare all services →</a></li>
+          </ul>
+        </li>
+        <li><a href="/solutions"<%- path === '/solutions' ? ' aria-current="page"' : '' %>>Solutions</a></li>
+        <li><a href="/how-it-works"<%- path === '/how-it-works' ? ' aria-current="page"' : '' %>>How It Works</a></li>
+        <li><a href="/about"<%- path === '/about' ? ' aria-current="page"' : '' %>>About</a></li>
+        <li><a href="/faqs"<%- path === '/faqs' ? ' aria-current="page"' : '' %>>FAQs</a></li>
+        <li><a href="/contact"<%- path === '/contact' ? ' aria-current="page"' : '' %>>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a class="tel" href="<%= site.phoneHref %>" data-track="phone" data-track-label="Header phone"><%= site.phone %></a>
+      <a class="btn btn-red" href="/apply" data-track="apply" data-track-label="Header Apply">Apply Now</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">

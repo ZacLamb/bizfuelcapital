@@ -1,0 +1,44 @@
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-brand">
+        <img src="/img/logo-full.png" alt="<%= site.name %>" width="220" height="101" loading="lazy">
+        <p><%= site.tagline %>. Fast, transparent working capital for small businesses nationwide.</p>
+        <p><a href="<%= site.phoneHref %>" data-track="phone" data-track-label="Footer phone"><%= site.phone %></a><br><a href="mailto:<%= site.email %>"><%= site.email %></a><br><%= site.address.street %><br><%= site.address.city %>, <%= site.address.state %> <%= site.address.zip %></p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><% services.forEach(function (s) { %><li><a href="/services/<%= s.slug %>"><%= s.name %></a></li><% }) %><li><a href="/services">Compare all</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/how-it-works">How It Works</a></li>
+          <li><a href="/solutions">Solutions</a></li>
+          <li><a href="/faqs">FAQs</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="/apply">Apply Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Industries</h4>
+        <ul><% industries.slice(0, 7).forEach(function (i) { %><li><a href="<%= pseoOn ? '/industries/' + i.slug : '/solutions#' + i.slug %>"><%= i.name %></a></li><% }) %></ul>
+      </div>
+    </div>
+    <% if (pseoOn) { const sts = allStates; %>
+    <div class="f-states"><h4>Business funding by state</h4><ul><% sts.forEach(function (st) { %><li><a href="/business-funding/<%= st.slug %>"><%= st.name %></a></li><% }) %></ul></div>
+    <% } %>
+    <div class="f-bottom">
+      <span>© <%= year %> <%= site.legalName %>. All rights reserved.</span>
+      <span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-conditions">Terms &amp; Conditions</a> · <a href="/sitemap.xml">Sitemap</a></span>
+    </div>
+    <p class="disclaimer">Merchant cash advances are purchases of future receivables and are not loans. All funding is subject to underwriting and approval. Funding times, amounts and terms vary by program and are not guaranteed. <%= site.name %> may work with a network of third-party funding providers.</p>
+  </div>
+</footer>
+<nav class="mobile-cta" aria-label="Quick actions"><a class="c" href="<%= site.phoneHref %>" data-track="phone" data-track-label="Mobile bar call">Call Now</a><a class="a" href="/apply" data-track="apply" data-track-label="Mobile bar apply">Apply Now</a></nav>
+<script src="/js/site.js?v=4" defer></script>
+<% if (trackingOn) { %><script src="/js/track.js?v=4" defer></script><% } %>
+</body>
+</html>

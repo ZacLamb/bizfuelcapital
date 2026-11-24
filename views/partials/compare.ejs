@@ -1,0 +1,17 @@
+<div class="tbl-wrap">
+<table class="compare">
+  <caption class="hp">Compare BizFuel Capital funding options</caption>
+  <thead><tr><th scope="col">Funding option</th><th scope="col">Speed</th><th scope="col">Repayment</th><th scope="col">Credit</th><th scope="col">Best for</th></tr></thead>
+  <tbody>
+  <% services.forEach(function (s) { const c = s.compare; %>
+    <tr<%- typeof current !== 'undefined' && current === s.slug ? ' class="current"' : '' %>>
+      <th scope="row"><a href="/services/<%= s.slug %>"><%= s.name %></a></th>
+      <td><%= c.speed %></td>
+      <td><%= c.repayment %></td>
+      <td><%= c.credit %></td>
+      <td><%= c.bestFor %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
