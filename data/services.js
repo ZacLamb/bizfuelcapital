@@ -4,6 +4,7 @@
 module.exports = [
   {
     slug: 'merchant-cash-advance',
+    photo: 'mca-payment',
     compare: { speed: 'Funding in as little as 24 hours', repayment: 'Share of daily or weekly sales', credit: 'All credit profiles considered', bestFor: 'Fast cash for any business need' },
     name: 'Merchant Cash Advance',
     short: 'Working capital paid back from a share of your future sales — approvals in hours, funding in as little as 24 hours.',
@@ -44,6 +45,7 @@ module.exports = [
   },
   {
     slug: 'revenue-based-financing',
+    photo: 'rbf-ecommerce',
     compare: { speed: 'Funding within a few days', repayment: 'Percentage of revenue — payments flex', credit: 'Revenue matters more than score', bestFor: 'Growth with steady monthly revenue' },
     name: 'Revenue Based Financing',
     short: 'Funding where payments rise and fall with your revenue — an alternative to a traditional bank loan.',
@@ -84,6 +86,7 @@ module.exports = [
   },
   {
     slug: 'business-line-of-credit',
+    photo: 'loc-desk',
     compare: { speed: 'Draw funds on demand once approved', repayment: 'Revolving — repay and draw again', credit: 'Fair-or-better credit preferred', bestFor: 'Cash-flow gaps and recurring needs' },
     name: 'Business Line of Credit',
     short: 'On-demand access to funds for cash flow, short-term expenses and growth — draw what you need, when you need it.',
@@ -124,6 +127,7 @@ module.exports = [
   },
   {
     slug: 'term-loans',
+    photo: 'term-equipment',
     compare: { speed: 'Days to a few weeks', repayment: 'Fixed, predictable payments', credit: 'Good credit gets the best terms', bestFor: 'Equipment, expansion, refinancing' },
     name: 'Term Loan & Traditional Financing',
     short: 'Fixed-term financing with predictable payments for equipment, expansion and major investments.',
@@ -164,6 +168,7 @@ module.exports = [
   },
   {
     slug: 'asset-based-lending',
+    photo: 'abl-warehouse',
     compare: { speed: 'Days, after asset review', repayment: 'Revolving line secured by assets', credit: 'Assets carry more weight than credit', bestFor: 'Receivables- or inventory-heavy businesses' },
     name: 'Asset Based Lending',
     short: 'A revolving line of credit backed by your business assets — with less paperwork than a traditional bank.',

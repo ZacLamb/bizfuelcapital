@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= meta.title || site.name %></title>
 <% if (meta.description) { %><meta name="description" content="<%= meta.description %>"><% } %>
@@ -21,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=4">
+<link rel="stylesheet" href="/css/site.css?v=5">
 <% jsonld.forEach(function (j) { %><script type="application/ld+json"><%- JSON.stringify(j).replace(/</g, '\\u003c') %></script>
 <% }) %>
 <% if (site.analytics.ga4) { %><script async src="https://www.googletagmanager.com/gtag/js?id=<%= site.analytics.ga4 %>"></script>

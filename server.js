@@ -70,12 +70,25 @@ function requireAdmin(req, res, next) {
 // ---------- tracking (before pages so page views are recorded) ----------
 analytics.mount(app);
 
+// ---------- photos (Higgsfield images fetched at build into public/img/photos) ----------
+const fs = require('fs');
+const PHOTO_DIR = path.join(__dirname, 'public', 'img', 'photos');
+const photoCache = {};
+const hasPhoto = (n) => (n in photoCache ? photoCache[n] : (photoCache[n] = fs.existsSync(path.join(PHOTO_DIR, `${n}-1600.webp`))));
+setInterval(() => { for (const k in photoCache) delete photoCache[k]; }, 10 * 60e3).unref();
+const escAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function photo(name, o = {}) {
+  if (!name || !hasPhoto(name)) return '';
+  const src = `/img/photos/${name}`;
+  return `<img class="${o.cls || ''}" src="${src}-1600.webp" srcset="${src}-800.webp 800w, ${src}-1600.webp 1600w" sizes="${o.sizes || '100vw'}" alt="${escAttr(o.alt)}" width="1600" height="900"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+}
+
 // ---------- shared view locals ----------
 const year = new Date().getFullYear();
 app.use((req, res, next) => {
   const p = req.path.replace(/\/+$/, '') || '/';
   Object.assign(res.locals, {
-    site, services, industries, allStates: pseo.states, path: p, year,
+    site, services, industries, allStates: pseo.states, path: p, year, photo, hasPhoto,
     canonical: site.url + (p === '/' ? '/' : p),
     pseoOn: site.features.pseo,
     trackingOn: analytics.enabled(),

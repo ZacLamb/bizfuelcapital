@@ -1,6 +1,8 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<section class="hero hero-sm">
+<% const hImg = photo('term-equipment', { cls: 'hero-photo', eager: true, alt: '' }); %>
+<section class="hero hero-sm<%= hImg ? ' has-photo' : '' %>">
+  <%- hImg %>
   <div class="wrap">
     <%- include('partials/crumbs') %>
     <span class="eyebrow" style="color:var(--yellow)">Our services</span>
@@ -13,14 +15,7 @@
 <section class="s">
   <div class="wrap">
     <div class="cards">
-      <% services.forEach(function (s) { %>
-      <a class="card <%= s.accent %>" href="/services/<%= s.slug %>">
-        <span class="ic"><%- include('partials/icon', { name: s.icon }) %></span>
-        <h3><%= s.name %></h3>
-        <p><%= s.short %></p>
-        <span class="more">Explore <%= s.name %> →</span>
-      </a>
-      <% }) %>
+      <% services.forEach(function (s) { %><%- include('partials/svc-card', { s: s, more: 'Explore ' + s.name }) %><% }) %>
       <a class="card feature" href="/apply" data-track="apply" data-track-label="Services page feature card">
         <span class="ic"><%- include('partials/icon', { name: 'bolt' }) %></span>
         <h3>Let us match you</h3>

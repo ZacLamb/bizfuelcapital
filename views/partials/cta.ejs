@@ -1,12 +1,15 @@
-<section class="cta-band">
+<% const ctaImg = photo(typeof ctaPhoto !== 'undefined' ? ctaPhoto : 'open-sign', { cls: 'bg', alt: '' }); %>
+<section class="<%= ctaImg ? 'cta-photo' : 'cta-band' %>">
+  <%- ctaImg %>
   <div class="wrap">
-    <div>
+    <div class="reveal">
       <h2><%= typeof ctaTitle !== 'undefined' ? ctaTitle : 'Ready to fuel your next move?' %></h2>
       <p><%= typeof ctaText !== 'undefined' ? ctaText : 'Apply in about 5 minutes. Free, no obligation, and you’ll hear back within hours.' %></p>
-    </div>
-    <div class="actions">
-      <a class="btn btn-red btn-lg" href="/apply<%= typeof ctaQuery !== 'undefined' ? ctaQuery : '' %>" data-track="apply" data-track-label="CTA band Apply">Start My Application</a>
-      <a class="btn btn-ghost btn-lg" href="<%= site.phoneHref %>" data-track="phone" data-track-label="CTA band phone">Call <%= site.phone %></a>
+      <div class="actions">
+        <a class="btn btn-red btn-lg" href="/apply<%= typeof ctaQuery !== 'undefined' ? ctaQuery : '' %>" data-track="apply" data-track-label="CTA band Apply">Start My Application</a>
+        <a class="btn btn-ghost btn-lg" href="<%= site.phoneHref %>" data-track="phone" data-track-label="CTA band phone">Call <%= site.phone %></a>
+      </div>
     </div>
   </div>
+  <% if (ctaImg) { %><div class="bars"><i></i><i></i></div><% } %>
 </section>

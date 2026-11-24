@@ -1,0 +1,8 @@
+<% const im = photo(s.photo, { sizes: '(max-width: 760px) 100vw, 33vw', alt: '' }); %>
+<a class="card <%= s.accent %><%= im ? ' photo' : '' %> reveal" href="/services/<%= s.slug %>">
+  <% if (im) { %><div class="ph"><%- im %><span class="ic"><%- include('icon', { name: s.icon }) %></span></div><div class="body"><% } else { %><span class="ic"><%- include('icon', { name: s.icon }) %></span><% } %>
+  <h3><%= s.name %></h3>
+  <p><%= s.short %></p>
+  <span class="more"><%= typeof more !== 'undefined' ? more : 'Learn more' %> →</span>
+  <% if (im) { %></div><% } %>
+</a>

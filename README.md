@@ -26,6 +26,9 @@ Programmatic SEO is built but **off**: those URLs 404 for the public, aren't lin
 ## Env vars
 See `.env.example`. Minimum to take applications: `GHL_API_KEY`, `GHL_LOCATION_ID`, `ADMIN_PASSWORD`, `SITE_URL`.
 
+## Photos
+Site photography was generated in Higgsfield (nano banana). `data/images.json` lists the image URLs; `npm install` (Railway build) runs `scripts/fetch-images.js`, which downloads them into `public/img/photos/` as WebP (1600w + 800w). Any missing photo falls back to the navy gradient, so a failed download never breaks the site. To make them permanent, download the files once and commit them to `public/img/photos/` — the script skips files that already exist.
+
 ## Editing content
 - Contact info, promises, plan flags: `config/site.js`
 - Services: `data/services.js` · Industries: `data/industries.js` · States/cities: `data/states.js` · FAQs: `data/faqs.js`

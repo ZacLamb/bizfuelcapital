@@ -1,6 +1,8 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-<section class="hero hero-sm">
+<% const hImg = photo(kind === 'states' ? 'hero-storefronts' : 'trucks', { cls: 'hero-photo', eager: true, alt: '' }); %>
+<section class="hero hero-sm<%= hImg ? ' has-photo' : '' %>">
+  <%- hImg %>
   <div class="wrap">
     <%- include('../partials/crumbs') %>
     <h1><%= kind === 'states' ? 'Business funding in all 50 states' : 'Business funding by industry' %></h1>

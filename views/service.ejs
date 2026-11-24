@@ -1,6 +1,8 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<section class="hero hero-sm">
+<% const hImg = photo(s.photo, { cls: 'hero-photo', eager: true, alt: '' }); %>
+<section class="hero hero-sm<%= hImg ? ' has-photo' : '' %>">
+  <%- hImg %>
   <div class="wrap">
     <div>
       <%- include('partials/crumbs') %>
@@ -74,12 +76,7 @@
   <div class="wrap">
     <div class="s-head"><span class="eyebrow">Related options</span><h2>Also consider</h2></div>
     <div class="cards">
-      <% related.forEach(function (r) { %>
-      <a class="card <%= r.accent %>" href="/services/<%= r.slug %>">
-        <span class="ic"><%- include('partials/icon', { name: r.icon }) %></span>
-        <h3><%= r.name %></h3><p><%= r.short %></p><span class="more">Learn more →</span>
-      </a>
-      <% }) %>
+      <% related.forEach(function (r) { %><%- include('partials/svc-card', { s: r }) %><% }) %>
     </div>
     <div class="s-head" style="margin-top:60px"><h2 style="font-size:2rem">Compare all five</h2></div>
     <%- include('partials/compare', { current: s.slug }) %>

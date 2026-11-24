@@ -1,6 +1,8 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<section class="hero hero-sm">
+<% const hImg = photo('auto-shop', { cls: 'hero-photo', eager: true, alt: '' }); %>
+<section class="hero hero-sm<%= hImg ? ' has-photo' : '' %>">
+  <%- hImg %>
   <div class="wrap">
     <%- include('partials/crumbs') %>
     <span class="eyebrow" style="color:var(--yellow)">Solutions</span>
@@ -13,7 +15,8 @@
   <div class="wrap">
     <div class="cards">
       <% industries.forEach(function (i, n) { %>
-      <article class="card <%= n % 2 ? 'red' : 'cyan' %>" id="<%= i.slug %>">
+      <article class="card reveal <%= n % 2 ? 'red' : 'cyan' %>" id="<%= i.slug %>">
+        <% if (i.photo && hasPhoto(i.photo)) { %><div style="margin:-28px -28px 20px;aspect-ratio:16/9;overflow:hidden;border-radius:14px 14px 0 0"><%- photo(i.photo, { sizes: '(max-width: 760px) 100vw, 33vw', alt: '' }).replace('<img', '<img style="width:100%;height:100%;object-fit:cover"') %></div><% } %>
         <h3><%= i.name %></h3>
         <p><%= i.pain %></p>
         <ul class="ticks cyan" style="font-size:.95rem"><% i.uses.forEach(function (u) { %><li><%= u %></li><% }) %></ul>

@@ -1,0 +1,15 @@
+{
+  "_note": "Higgsfield (nano banana) images. scripts/fetch-images.js downloads them at build time into public/img/photos as WebP (1600w + 800w). To make them permanent, download the files and commit them to public/img/photos — the script skips any that already exist.",
+  "hero-storefronts": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213401_39ceaacb-890e-4f33-88c2-d53e2a711abe.png",
+  "mca-payment": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_7230f0b1-1d2f-430d-844d-a522fd3ca62f.png",
+  "rbf-ecommerce": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_843e552c-fe26-4f38-aab1-1aa61611b85c.png",
+  "loc-desk": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_2ef49332-5b10-46a8-9d6c-fe5d529f507a.png",
+  "term-equipment": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_5add00ba-0af0-48a6-8f8d-5e3a062634b3.png",
+  "abl-warehouse": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_04d93002-e65d-476b-8943-8c63037e7cc4.png",
+  "about-office": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_e483f0f3-361a-4959-b766-ba3569c9c378.png",
+  "signing": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_b1b2fbd1-bb1f-49cc-8836-b0e4feedc27b.png",
+  "open-sign": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_ee643c4e-37cc-4183-9233-52b698d8de3f.png",
+  "auto-shop": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213359_9c855f95-4836-4de6-82f1-2e25ca71ac33.png",
+  "contact-desk": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213400_2acd054e-3363-4adc-9025-7b7f11059441.png",
+  "trucks": "https://d8j0ntlcm91z4.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/hf_20261124_213400_bf2aa304-62d4-4c52-8f83-921b669eef69.png"
+}

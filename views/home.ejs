@@ -1,7 +1,9 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
 
-<section class="hero">
+<% const heroImg = photo('hero-storefronts', { cls: 'hero-photo', eager: true, alt: '' }); %>
+<section class="hero hero-home<%= heroImg ? ' has-photo' : '' %>">
+  <%- heroImg %>
   <img class="mark-bg" src="/img/mark.png" alt="" width="620" height="620" fetchpriority="low">
   <div class="wrap">
     <div>
@@ -12,9 +14,11 @@
         <a class="btn btn-red btn-lg" href="/apply" data-track="apply" data-track-label="Hero Apply">Apply in 5 Minutes</a>
         <a class="btn btn-ghost btn-lg" href="<%= site.phoneHref %>" data-track="phone" data-track-label="Hero phone"><%- include('partials/icon', { name: 'phone' }) %> <%= site.phone %></a>
       </div>
-      <ul class="checks">
-        <li>Free to apply</li><li>All credit considered</li><li>No collateral options</li>
-      </ul>
+      <div class="trust">
+        <span><%- include('partials/icon', { name: 'bolt' }) %> Approval in hours</span>
+        <span><%- include('partials/icon', { name: 'shield' }) %> No hidden fees</span>
+        <span><%- include('partials/icon', { name: 'lock' }) %> 256-bit secure</span>
+      </div>
     </div>
 
     <form class="qs" action="/apply" method="get" aria-labelledby="qs-h">
@@ -35,7 +39,7 @@
         <input type="radio" id="r3" name="rev" value="50plus"><label for="r3">$50K +</label>
       </div>
       <button class="btn btn-red btn-block btn-lg" type="submit" data-track="apply" data-track-label="Quick-start See my options">See My Options <%- include('partials/icon', { name: 'arrow' }) %></button>
-      <p class="fine"><%- include('partials/icon', { name: 'lock' }).replace('<svg', '<svg width="12" height="12" style="display:inline;vertical-align:-1px"') %> Secure &amp; encrypted · Won’t affect your credit</p>
+      <p class="fine">Secure &amp; encrypted · Won’t affect your credit</p>
     </form>
   </div>
   <div class="bars"><i></i><i></i></div>
@@ -49,21 +53,22 @@
 
 <section class="s" id="services">
   <div class="wrap">
-    <div class="s-head">
+    <div class="s-head reveal">
       <span class="eyebrow">Funding options</span>
       <h2>Five ways to fuel your business</h2>
       <p class="lede">Every business is different, so we don’t push one product. Apply once and we’ll match you with the option that fits how your business actually makes money.</p>
     </div>
     <div class="cards">
-      <% services.forEach(function (s, i) { %>
-      <a class="card <%= s.accent %>" href="/services/<%= s.slug %>">
-        <span class="ic"><%- include('partials/icon', { name: s.icon }) %></span>
+      <% services.forEach(function (s) { const im = photo(s.photo, { sizes: '(max-width: 760px) 100vw, 33vw', alt: '' }); %>
+      <a class="card <%= s.accent %><%= im ? ' photo' : '' %> reveal" href="/services/<%= s.slug %>">
+        <% if (im) { %><div class="ph"><%- im %><span class="ic"><%- include('partials/icon', { name: s.icon }) %></span></div><div class="body"><% } else { %><span class="ic"><%- include('partials/icon', { name: s.icon }) %></span><% } %>
         <h3><%= s.name %></h3>
         <p><%= s.short %></p>
         <span class="more">Learn more <%- include('partials/icon', { name: 'arrow' }).replace('<svg', '<svg width="16" height="16"') %></span>
+        <% if (im) { %></div><% } %>
       </a>
       <% }) %>
-      <a class="card feature" href="/services">
+      <a class="card feature reveal" href="/services">
         <span class="ic"><%- include('partials/icon', { name: 'chart' }) %></span>
         <h3>Not sure which one?</h3>
         <p>See all five side by side — speed, repayment, credit requirements and what each is best for.</p>
@@ -74,33 +79,37 @@
 </section>
 
 <section class="s dark" id="how">
-  <div class="wrap">
-    <div class="s-head center">
+  <div class="wrap how-grid">
+    <div class="photo-wrap reveal">
+      <div class="photo-frame tall"><%- photo('signing', { sizes: '(max-width: 1000px) 100vw, 45vw', alt: 'Business owner signing a funding agreement on a tablet' }) %></div>
+      <div class="float-card"><b>24 hrs</b><span>From signed offer to funds in as little as one day</span></div>
+    </div>
+    <div class="reveal">
       <span class="eyebrow" style="color:var(--cyan)">How it works</span>
       <h2>Apply. Get approved. Get funded.</h2>
+      <ol class="steps">
+        <li><h3>Apply online</h3><p>A 5-minute application and your last few months of bank statements. No piles of paperwork.</p></li>
+        <li><h3>Get approved</h3><p>A funding specialist reviews your file and walks you through every offer — usually within hours.</p></li>
+        <li><h3>Receive funds</h3><p>Pick the offer that fits, sign electronically, and funds can land in as little as 24 hours.</p></li>
+      </ol>
+      <p style="margin-top:26px"><a class="btn btn-cyan" href="/how-it-works">See the full process</a></p>
     </div>
-    <ol class="steps">
-      <li><h3>Apply online</h3><p>A 5-minute application and your last few months of bank statements. No piles of paperwork.</p></li>
-      <li><h3>Get approved</h3><p>A funding specialist reviews your file and walks you through every offer — usually within hours.</p></li>
-      <li><h3>Receive funds</h3><p>Pick the offer that fits, sign electronically, and funds can land in as little as 24 hours.</p></li>
-    </ol>
-    <p class="center" style="margin-top:34px"><a class="btn btn-cyan" href="/how-it-works">See the full process</a></p>
   </div>
 </section>
 
 <section class="s alt">
   <div class="wrap">
-    <div class="s-head">
+    <div class="s-head reveal">
       <span class="eyebrow">Compare</span>
       <h2>Which funding fits your business?</h2>
     </div>
-    <%- include('partials/compare') %>
+    <div class="reveal"><%- include('partials/compare') %></div>
   </div>
 </section>
 
 <section class="s">
   <div class="wrap split">
-    <div>
+    <div class="reveal">
       <span class="eyebrow">Why BizFuel Capital</span>
       <h2>Honest funding. No surprises.</h2>
       <p class="lede">We built BizFuel Capital around a simple idea: business owners deserve straight answers and fast decisions.</p>
@@ -112,21 +121,34 @@
       </ul>
       <a class="btn btn-line" href="/about">About us</a>
     </div>
-    <blockquote class="quote">
-      <img src="/img/mark-192.png" alt="" width="64" height="64" loading="lazy">
-      <p>“Our product is better than the competition because it’s built on honesty, trust and integrity.”</p>
-      <cite>The BizFuel Capital team</cite>
-    </blockquote>
+    <div class="photo-wrap reveal">
+      <div class="photo-frame"><%- photo('about-office', { sizes: '(max-width: 760px) 100vw, 50vw', alt: 'BizFuel Capital funding specialists reviewing an application' }) %></div>
+      <blockquote class="quote on-photo">
+        <p>“Our product is better than the competition because it’s built on honesty, trust and integrity.”</p>
+        <cite>The BizFuel Capital team</cite>
+      </blockquote>
+    </div>
   </div>
 </section>
 
 <section class="s alt">
   <div class="wrap">
-    <div class="s-head">
+    <div class="s-head reveal">
       <span class="eyebrow">Industries we fund</span>
       <h2>Built for the businesses that keep Main Street running</h2>
     </div>
-    <ul class="chips">
+    <% const tiles = industries.filter(function (i) { return i.photo && hasPhoto(i.photo); }).slice(0, 4); %>
+    <% if (tiles.length) { %>
+    <div class="mosaic reveal">
+      <% tiles.forEach(function (i, n) { %>
+      <a class="tile<%= n === 0 ? ' big' : n === 3 ? ' wide' : '' %>" href="<%= pseoOn ? '/industries/' + i.slug : '/solutions#' + i.slug %>">
+        <%- photo(i.photo, { sizes: n === 0 ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw', alt: '' }) %>
+        <span class="t"><b><%= i.name %></b><small><%= i.uses[0] %></small></span>
+      </a>
+      <% }) %>
+    </div>
+    <% } %>
+    <ul class="chips reveal">
       <% industries.forEach(function (i) { %><li><a href="<%= pseoOn ? '/industries/' + i.slug : '/solutions#' + i.slug %>"><%= i.name %></a></li><% }) %>
     </ul>
   </div>
@@ -134,18 +156,20 @@
 
 <section class="s">
   <div class="wrap split" style="align-items:start">
-    <div>
+    <div class="reveal">
       <span class="eyebrow">FAQs</span>
       <h2>Questions owners ask us</h2>
       <p>Can’t find your answer? Call <a href="<%= site.phoneHref %>" data-track="phone" data-track-label="FAQ section phone"><%= site.phone %></a> and talk to a real person.</p>
       <a class="btn btn-line" href="/faqs">All FAQs</a>
     </div>
+    <div class="reveal">
     <%- include('partials/faq-list', { items: [
       ['How fast can I get funded?', 'Most complete applications get a decision within hours. Once you sign, funds can land in as little as 24 hours.'],
       ['Can I qualify with bad credit?', 'Yes. For merchant cash advances and revenue based financing, consistent revenue matters more than your credit score.'],
       ['What do I need to apply?', 'A 5-minute online application, your business tax ID and your last 3–4 months of business bank statements.'],
       ['Does applying cost anything?', 'No. Applying is free and there’s no obligation to accept an offer.'],
     ] }) %>
+    </div>
   </div>
 </section>
 
