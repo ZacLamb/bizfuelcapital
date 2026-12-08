@@ -8,8 +8,8 @@ module.exports = {
   url: (process.env.SITE_URL || 'https://bizfuelcapital.com').replace(/\/+$/, ''),
   tagline: 'Fueling Business Growth with Flexible Financing',
   slogan: 'An Unparalleled Service That Stands Above The Competition',
-  phone: '201-904-6778',
-  phoneHref: 'tel:+12019046778',
+  phone: '201-904-6001',
+  phoneHref: 'tel:+12019046001',
   email: 'Info@bizfuelcapital.com',
   address: {
     street: '111 Town Square Pl, Ste 1238',
