@@ -153,7 +153,7 @@
   }
   function addFiles(fl) {
     [].forEach.call(fl, function (f) {
-      if (files.length >= 6) return alert('Up to 6 files, please.');
+      if (files.length >= 15) return alert('Up to 15 files, please.');
       if (f.size > 15 * 1048576) return alert(f.name + ' is over 15 MB.');
       if (!/pdf|png|jpe?g|heic|heif/i.test(f.type + f.name)) return alert(f.name + ' must be a PDF or photo.');
       files.push(f);

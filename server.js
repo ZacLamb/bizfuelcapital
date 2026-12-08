@@ -216,7 +216,7 @@ function limited(req, max = 5, windowMs = 3600e3) {
 const slug = (s) => String(s || '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) || 'Business';
 
 app.post('/api/apply', (req, res) => {
-  upload.array('statements', 6)(req, res, async (err) => {
+  upload.array('statements', 15)(req, res, async (err) => {
     if (err) return res.status(400).json({ ok: false, errors: [err.code === 'LIMIT_FILE_SIZE' ? 'Each bank statement must be under 15 MB.' : 'Upload problem: ' + err.message] });
     if (limited(req, 6)) return res.status(429).json({ ok: false, errors: ['Too many submissions. Please call us at ' + site.phone + '.'] });
     const body = req.body || {};
