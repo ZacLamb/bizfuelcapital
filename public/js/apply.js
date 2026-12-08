@@ -220,7 +220,7 @@
       el.appendChild(h); el.appendChild(dl);
     });
     if (val('has_partner_choice') === 'Yes') { var p = document.createElement('p'); p.style.margin = '6px 0 0'; p.textContent = '2nd owner: ' + val('partner_name') + (val('partner_ownership') ? ' (' + val('partner_ownership') + '%)' : ''); el.appendChild(p); }
-    var f = document.createElement('p'); f.style.margin = '6px 0 0'; f.textContent = files.length ? files.length + ' bank statement file(s) attached' : 'No bank statements attached — you can send them after.'; el.appendChild(f);
+    var f = document.createElement('p'); f.style.margin = '6px 0 0'; f.textContent = files.length ? files.length + ' document(s) attached' : 'No documents attached — you can send them after.'; el.appendChild(f);
     var edit = document.createElement('p'); edit.style.margin = '10px 0 0'; edit.innerHTML = '<a href="#" id="edit-start">Edit answers</a>';
     el.appendChild(edit);
     document.getElementById('edit-start').onclick = function (e) { e.preventDefault(); show(0); };

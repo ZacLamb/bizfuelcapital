@@ -142,9 +142,9 @@
           <%- inp('gross_annual_sales', 'Gross annual sales (last year’s tax return)', { req: 1, im: 'decimal', ph: '$', mask: 'money', c: 'c3' }) %>
           <%- inp('monthly_revenue', 'Average monthly revenue (last 3 months)', { req: 1, im: 'decimal', ph: '$', mask: 'money', c: 'c3' }) %>
           <div class="f">
-            <span class="lbl">Business bank statements <span class="hint" style="font-weight:500">(optional, recommended — last 3–4 months, PDF or photo, 15 MB each)</span></span>
+            <span class="lbl">Upload documents <span class="hint" style="font-weight:500">(optional, recommended — last 3–4 months of business bank statements, PDF or photo, 15 MB each)</span></span>
             <label class="drop" id="drop" for="statements">
-              <b>Drop statements here or tap to upload</b>
+              <b>Drop documents here or tap to upload</b>
               <span class="hint">Attaching now gets you a decision faster.</span>
               <input type="file" id="statements" name="statements" accept="application/pdf,image/png,image/jpeg,image/heic" multiple>
             </label>
