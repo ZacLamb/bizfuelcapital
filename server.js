@@ -243,11 +243,11 @@ app.post('/api/apply', (req, res) => {
         return res.status(503).json({ ok: false, errors: [`Online applications are being set up. Please call ${site.phone} and reference ${ref}.`] });
       }
       let result;
-      try { result = await ghl.pushApplication(d, pdf, statements, { trafficSource, ref }); }
+      try { result = await ghl.pushApplication(d, pdf, statements, { trafficSource, ref, signedAt: when, ip: req.ip }); }
       catch (e) {
         console.error(`[apply] ${ref}: first GHL attempt failed: ${e.message}`);
         await new Promise((r) => setTimeout(r, 2000));
-        result = await ghl.pushApplication(d, pdf, statements, { trafficSource, ref });
+        result = await ghl.pushApplication(d, pdf, statements, { trafficSource, ref, signedAt: when, ip: req.ip });
       }
       console.log(`[apply] ${ref}: delivered to GHL contact ${result.contactId} (pdf: ${result.pdf}, statements: ${result.statements}, opp: ${result.opportunity}${result.createdFields.length ? ', created fields: ' + result.createdFields.join(' | ') : ''})`);
       res.json({ ok: true, ref, redirect: '/thank-you?ref=' + ref });
