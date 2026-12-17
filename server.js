@@ -319,4 +319,10 @@ app.use((req, res) => res.status(404).render('404', { meta: { title: 'Page not f
 app.use((err, req, res, next) => { console.error('[error]', err.message); res.status(500).send('Something went wrong. Please call ' + site.phone + '.'); });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`${site.name} on :${PORT} · tracking=${site.features.tracking ? (analytics.enabled() ? 'on' : 'on (needs DATABASE_URL)') : 'off'} · pseo=${site.features.pseo ? 'LIVE' : 'off'} · ghl=${ghl.configured() ? 'on' : 'NOT SET'}`));
+app.listen(PORT, () => {
+  if (ghl.configured()) {
+    ghl.findStage().then((v) => console.log(`[ghl] applications go to ${v.label}`)).catch((e) => console.error('[ghl] pipeline lookup failed:', e.message));
+    ghl.backfillOpportunities().catch((e) => console.error('[backfill] failed', e.message));
+  }
+});
+console.log(`${site.name} on :${PORT} · tracking=${site.features.tracking ? (analytics.enabled() ? 'on' : 'on (needs DATABASE_URL)') : 'off'} · pseo=${site.features.pseo ? 'LIVE' : 'off'} · ghl=${ghl.configured() ? 'on' : 'NOT SET'}`);
